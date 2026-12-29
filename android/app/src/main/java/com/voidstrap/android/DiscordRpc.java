@@ -35,6 +35,7 @@ final class DiscordRpc {
 
     private static final long RETRY_MS = 5000;
     private static final int MAX_RETRIES = 5;
+    private static final long REFRESH_MS = 15000;
 
     private final long applicationId;
     private final String name;
@@ -79,6 +80,15 @@ final class DiscordRpc {
     private final Runnable reconnect = Crash.wrap("discord reconnect", () -> {
         if (connection == null && service != null) connect();
     });
+
+    private final Runnable refresh = Crash.wrap("discord refresh", this::refresh);
+
+    private void refresh() {
+        Handler h = handler;
+        if (h == null) return;
+        if (connection != null && last != null) send(last);
+        h.postDelayed(refresh, REFRESH_MS);
+    }
 
     private void lost() {
         connection = null;
@@ -145,6 +155,7 @@ final class DiscordRpc {
         thread = new HandlerThread("discord");
         thread.start();
         handler = new Handler(thread.getLooper());
+        handler.postDelayed(refresh, REFRESH_MS);
         try {
             bound = app.bindService(new Intent(SERVICE).setPackage(PACKAGE), binding, Context.BIND_AUTO_CREATE);
         } catch (SecurityException e) {
@@ -167,6 +178,7 @@ final class DiscordRpc {
         if (thread == null) return;
         Handler h = handler;
         HandlerThread t = thread;
+        h.removeCallbacks(refresh);
         h.post(() -> {
             send(null);
             IBinder conn = connection;
