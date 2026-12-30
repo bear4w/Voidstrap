@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_PROBLEM = "problem";
 
     private static final long TRANSLATE_DELAY_MS = 40;
-    private static final int[] TABS = {R.id.nav_home, R.id.nav_library, R.id.nav_mods, R.id.nav_flags, R.id.nav_settings, R.id.nav_flag_editor, R.id.nav_integrations, R.id.nav_smart, R.id.nav_month, R.id.nav_search, R.id.nav_game};
+    private static final int[] TABS = {R.id.nav_home, R.id.nav_library, R.id.nav_mods, R.id.nav_flags, R.id.nav_settings, R.id.nav_flag_editor, R.id.nav_integrations, R.id.nav_smart, R.id.nav_month, R.id.nav_search, R.id.nav_game, MusicFragment.ID};
     private static final String STATE_TRAIL = "trail";
     private static final String STATE_GAME = "game";
 
@@ -556,7 +556,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static int parent(int id) {
         if (id == R.id.nav_flag_editor) return R.id.nav_flags;
-        if (id == R.id.nav_integrations || id == R.id.nav_smart) return R.id.nav_settings;
+        if (id == R.id.nav_integrations || id == R.id.nav_smart || id == MusicFragment.ID) return R.id.nav_settings;
         if (id == R.id.nav_month || id == R.id.nav_search) return R.id.nav_home;
         if (id == R.id.nav_game) return R.id.nav_library;
         return id;
@@ -570,6 +570,7 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.nav_flag_editor) return R.string.flags_title;
         if (id == R.id.nav_integrations) return R.string.settings_activity;
         if (id == R.id.nav_smart) return R.string.nav_smart;
+        if (id == MusicFragment.ID) return R.string.app_name;
         if (id == R.id.nav_month) return R.string.month_title;
         if (id == R.id.nav_search) return R.string.top_search;
         if (id == R.id.nav_game) return R.string.game_page;
@@ -625,6 +626,7 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.nav_month) return new MonthFragment();
         if (id == R.id.nav_search) return new SearchFragment();
         if (id == R.id.nav_game) return new GameFragment();
+        if (id == MusicFragment.ID) return new MusicFragment();
         if (id == R.id.nav_smart) {
             Page smart = SmartJoin.page();
             if (smart != null) return smart;

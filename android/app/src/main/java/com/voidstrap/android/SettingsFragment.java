@@ -165,6 +165,7 @@ public final class SettingsFragment extends Page {
         LinearLayout play = SettingRows.section(body, getString(R.string.settings_play));
         if (SmartJoin.available()) row(play, R.drawable.ic_globe, SmartJoin.title(requireContext()), getString(SmartJoin.openBody()), () -> main.go(R.id.nav_smart));
         row(play, R.drawable.ic_chat, R.string.settings_activity, R.string.integrations_open_body, () -> main.go(R.id.nav_integrations));
+        row(play, R.drawable.ic_music_note_2, "Music", "Floating player for Spotify and other apps", () -> main.go(MusicFragment.ID));
         section(play, R.drawable.ic_wrench_screwdriver, ROBLOX, R.string.settings_roblox_body);
 
         LinearLayout app = SettingRows.section(body, getString(R.string.settings_app));
